@@ -1,6 +1,6 @@
 public class Decrypting{
     public static String Decrypting(String date, String message){
-        if(date == null || message == null){
+        if(date.equals("") || message.equals("")){
             return "Please enter a message and/or date";
         }else{
             String cleanedDate = date.replaceAll("//", "");
