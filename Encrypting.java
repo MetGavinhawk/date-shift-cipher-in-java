@@ -1,6 +1,6 @@
 public class Encrypting{
     public static String Encrypting(String date, String message){
-        if(date == null || message == null){
+        if(date.equals("") || message.equals("")){
             return "Please enter a message and/or date";
         }else{
             String cleanedDate = date.replaceAll("//", "");
