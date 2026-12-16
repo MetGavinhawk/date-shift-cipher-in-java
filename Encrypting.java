@@ -8,11 +8,12 @@ public class Encrypting{
             int dateIndex = 0;
             for(int i = 0; i < message.length(); i++){
                 char chara = message.charAt(i);
-                if(chara == ' '){
-                    encrypted.append(' ');
+                if(!Character.isLetter(chara)){
+                    encrypted.append(chara);
                 }else{
                     int shift = cleanedDate.charAt(dateIndex % cleanedDate.length()) - '0';
-                    char orginalChar = (char) (chara + shift);
+                    char base = Character.isUpperCase(chara) ? 'A' : 'a';
+                    char orginalChar = (char) ((chara - base + shift ) % 26 + base);
                     encrypted.append(orginalChar);
                     dateIndex++;
                 }
